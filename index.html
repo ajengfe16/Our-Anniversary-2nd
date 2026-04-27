@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Story</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1a1a1a, #2c003e);
+  color: white;
+  text-align: center;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 15px;
+}
+
+/* GLASS CARD */
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+/* TEXT */
+h1 { font-size: 22px; }
+h2 { font-size: 18px; }
+p  { font-size: 14px; line-height: 1.6; }
+
+/* BUTTON */
+button {
+  padding: 10px 20px;
+  background: #ff4d88;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ===== GALERI PINTEREST ===== */
+.gallery {
+  column-count: 2;
+  column-gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transform: scale(1.05);
+  transition: 0.3s;
+}
+
+.gallery img:active {
+  transform: scale(1);
+}
+
+/* FADE */
+.fade { opacity: 0; transition: 1.5s; }
+.show { opacity: 1; }
+
+/* POPUP STIKER */
+.popup {
+  display: none;
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+.popup img {
+  width: 70%;
+}
+
+/* VIEWER FOTO */
+#viewer {
+  display: none;
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.95);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+#viewer img {
+  width: 80%;
+  animation: slide 0.4s;
+}
+
+/* NAV */
+.nav {
+  position: absolute;
+  top: 50%;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+}
+.left { left: 15px; }
+.right { right: 15px; }
+
+/* LOVE */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: naik 5s linear infinite;
+}
+@keyframes naik {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-100vh); opacity:0; }
+}
+
+/* SLIDE */
+@keyframes slide {
+  from { transform: translateX(50px); opacity:0; }
+  to { transform: translateX(0); opacity:1; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<!-- OPENING -->
+<div id="opening" class="fade show">
+  <h1 id="typing"></h1>
+  <button onclick="mulai()">Mulai ❤️</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content" class="fade">
+
+  <div class="card">
+    <h2>📸 secuil moment yang udah kita lewatin</h2>
+    <div class="gallery">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+      <img src="foto4.jpg">
+      <img src="foto5.jpg">
+      <img src="foto6.jpg">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💌 Untuk Kamu</h2>
+    <p id="surat"></p>
+  </div>
+
+  <div class="card">
+    <h2>😂 Stiker andalan</h2>
+    <button onclick="bukaPopup()">Lihat Stiker</button>
+  </div>
+
+  <div class="card">
+    <h2>⏳ Waktu Kita</h2>
+    <p id="hari"></p>
+  </div>
+
+  <button onclick="next()">Akhir ❤️</button>
+
+</div>
+
+<!-- ENDING -->
+<div id="ending" class="fade">
+  <div class="card">
+    <h2>❤️</h2>
+    <p id="endingText"></p>
+  </div>
+</div>
+
+</div>
+
+<!-- POPUP STIKER -->
+<div id="popup" class="popup" onclick="tutupPopup()">
+  <img src="stiker.png">
+</div>
+
+<!-- VIEWER FOTO -->
+<div id="viewer">
+  <span onclick="closeViewer()" style="position:absolute;top:20px;right:20px;font-size:25px;">✖</span>
+  <img id="viewerImg">
+  <div class="nav left" onclick="prev()">❮</div>
+  <div class="nav right" onclick="nextImg()">❯</div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// OPENING TYPING
+const text = "since 2024 and still counting ❤️";
+let i = 0;
+function typing() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 50);
+  }
+}
+typing();
+
+// START
+function mulai() {
+  document.getElementById("opening").style.display = "none";
+  const c = document.getElementById("content");
+  c.style.display = "block";
+  setTimeout(()=>c.classList.add("show"),100);
+
+  document.getElementById("music").play();
+  loveEffect();
+  ketikSurat();
+}
+
+// SURAT (TIDAK DIUBAH)
+const suratText = `Kita mulai dari 28 April 2024...
+dari yang awalnya iseng jadi seseorang yang berarti dan dipilih.
+
+Aku selalu suka setiap kita quality time,
+karena hal sederhana itu selalu bikin aku ngerasa sangat2 disayang.
+ngerasa kamu cuman punya aku
+
+gakerasa (pret) udah 2 taun kita lewatin ini dan gapernah nyangka
+bisa sejauh ini,bisa se ldr ini entah apa lagi kedepannya yang
+bakal kita lewatin, tapi menurut aku ldr ini bener2 berat banget:'('
+
+Aku tau LDR emang berat,
+tapi aku mau belajar lebih kuat,
+dan lebih ngurangin ego aku 
+biar bisa terus bareng kamu.`;
+
+let j = 0;
+function ketikSurat() {
+  if (j < suratText.length) {
+    document.getElementById("surat").innerHTML += suratText.charAt(j);
+    j++;
+    setTimeout(ketikSurat, 30);
+  }
+}
+
+// TIMER
+const start = new Date("April 28, 2024");
+setInterval(()=>{
+  const d = Math.floor((new Date()-start)/(1000*60*60*24));
+  document.getElementById("hari").innerHTML =
+    "Sudah " + d + " hari ❤️";
+},1000);
+
+// POPUP
+function bukaPopup(){document.getElementById("popup").style.display="flex";}
+function tutupPopup(){document.getElementById("popup").style.display="none";}
+
+// LOVE
+function loveEffect(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },400);
+}
+
+// ===== VIEWER FOTO =====
+let imgs = document.querySelectorAll(".gallery img");
+let index = 0;
+
+imgs.forEach((img,i)=>{
+  img.onclick = ()=>{
+    index = i;
+    show();
+  }
+});
+
+function show(){
+  viewer.style.display="flex";
+  viewerImg.src = imgs[index].src;
+}
+
+function closeViewer(){ viewer.style.display="none"; }
+function nextImg(){ index=(index+1)%imgs.length; show(); }
+function prev(){ index=(index-1+imgs.length)%imgs.length; show(); }
+
+// SWIPE HP
+let startX=0;
+viewer.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+viewer.addEventListener("touchend",e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50) nextImg();
+  if(endX-startX>50) prev();
+});
+
+// ENDING (TIDAK DIUBAH)
+const endingMsg = `Terima kasih sudah bertahan...
+di hubungan yang nggak mudah ini.
+
+Makasih selalu ngalah , selalu ngertiin ,selalu
+ngasih ruang maaf buat aku. 
+
+Aku mungkin masih banyak kurangnya,
+tapi sebenernya aku nggak mau kehilangan kamu.
+
+Mungkin untuk Anniversary kali ini harus jauhan dulu
+soon Anniversarry selanjutnya entah yang keberapa
+kita bisa ngehapus jarak 1.634km itu.
+
+Happy Anniversary sayangg, i'm so sorry for everything❤️`;
+
+let k = 0;
+function next(){
+  document.getElementById("content").style.display="none";
+  const e=document.getElementById("ending");
+  e.style.display="block";
+  setTimeout(()=>e.classList.add("show"),100);
+  ketikEnding();
+}
+
+function ketikEnding(){
+  if(k<endingMsg.length){
+    document.getElementById("endingText").innerHTML+=endingMsg.charAt(k);
+    k++;
+    setTimeout(ketikEnding,40);
+  }
+}
+</script>
+
+</body>
+</html>
